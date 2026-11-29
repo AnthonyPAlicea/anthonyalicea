@@ -192,8 +192,8 @@
     .focus-mark { pointer-events: none; }
     .focus-mark .fs { transform: scale(var(--u, 1)); }
     .focus-ring-o { fill: none; stroke: var(--ink); stroke-width: 1.6; }
-    .focus-title { font-family: var(--f-sans); font-weight: 700; font-size: 14px; fill: var(--ink) !important; paint-order: stroke; stroke: var(--sky); stroke-width: 5px; stroke-linejoin: round; }
-    .focus-meta { font-family: var(--f-sans); font-weight: 500; font-size: 12px; fill: var(--ink-2) !important; paint-order: stroke; stroke: var(--sky); stroke-width: 4px; stroke-linejoin: round; }
+    .focus-title { font-family: var(--f-sans); font-weight: 700; font-size: 16px; fill: var(--ink) !important; paint-order: stroke; stroke: var(--sky); stroke-width: 5px; stroke-linejoin: round; }
+    .focus-meta { font-family: var(--f-sans); font-weight: 500; font-size: 13px; fill: var(--ink-2) !important; paint-order: stroke; stroke: var(--sky); stroke-width: 4px; stroke-linejoin: round; }
     .focus-meta.is-gap { fill: var(--star) !important; }
     .star.soft { opacity: 0.5; transition: opacity 400ms ease; }
     .fbg { fill: var(--sky); opacity: 0.82; }
@@ -274,7 +274,7 @@
       box-shadow: var(--shadow); opacity: 0; transform: translateY(4px); transition: opacity 120ms ease, transform 120ms ease;
     }
     .tip.show { opacity: 1; transform: none; }
-    .tip-title { font-weight: 700; font-size: 14px; line-height: 1.3; margin: 3px 0 4px; }
+    .tip-title { font-weight: 700; font-size: 16px; line-height: 1.3; margin: 3px 0 4px; }
     .tip-status { font-size: 12.5px; color: var(--ink-2); }
     .tip-status b { color: var(--ink); font-weight: 600; }
 
@@ -357,7 +357,7 @@
       width: calc(100% + 20px);
     }
     .drow:hover, .drow.hl { background: var(--raised); }
-    .drow-name { font-weight: 600; font-size: 14px; }
+    .drow-name { font-weight: 600; font-size: 15.5px; }
     .drow-gap { font-family: var(--f-mono); font-size: 11.5px; font-weight: 600; color: var(--goal); text-align: right; }
     .drow-gap.met { color: var(--now); }
     .meter { grid-column: 1 / -1; position: relative; height: 8px; border-radius: 999px; background: var(--raised); box-shadow: inset 0 0 0 1px var(--rule); overflow: hidden; }
@@ -380,9 +380,9 @@
     .irow:hover + .irow { border-top-color: transparent; }
     .irow .glyph-ico { margin-top: 3px; width: 14px; height: 14px; }
     .irow-main { text-align: left; min-width: 0; }
-    .irow-title { font-weight: 600; font-size: 14.5px; line-height: 1.32; display: block; }
+    .irow-title { font-weight: 600; font-size: 16.5px; line-height: 1.32; display: block; }
     .irow-main:hover .irow-title { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--ink-3); }
-    .irow-meta { font-size: 12.5px; color: var(--ink-3); display: block; margin-top: 3px; }
+    .irow-meta { font-size: 13px; color: var(--ink-3); display: block; margin-top: 3px; }
     .irow-body { min-width: 0; }
     .irow-body .irow-main { display: block; width: 100%; }
     /* Self-paced courses: a quiet note that NN/G membership covers them */
@@ -456,6 +456,7 @@
 
     .sec-title { display: grid; grid-template-columns: 26px minmax(0, 1fr); align-items: baseline; }
     .sec-num { font-family: var(--f-mono); font-size: 11px; color: var(--ink-3); }
+    details.sec-fold > summary { font-size: 16px; }
     details.sec-fold[open] > summary .sec-num { color: var(--ink); }
     /* The open section's articles hang off a guide line that drops from the section number,
        indented to the section title, so the list reads as that section's children. */
@@ -464,7 +465,7 @@
     }
     .read-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 7px 0; }
     .read-row + .read-row { margin-top: 2px; }
-    .read-link { font-size: 13.5px; font-weight: 500; color: var(--ink); text-decoration: none; line-height: 1.35; }
+    .read-link { font-size: 15.5px; font-weight: 500; color: var(--ink); text-decoration: none; line-height: 1.35; }
     .read-link:hover { text-decoration: underline; text-underline-offset: 3px; }
     .read-tags { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
     .fmt-tag {
@@ -553,16 +554,16 @@
     .check svg { width: 14px; height: 14px; }
     .check.sm { width: 22px; height: 22px; }
     .check.sm svg { width: 11px; height: 11px; }
-    .prow-title { font-weight: 600; font-size: 15px; line-height: 1.32; margin: 2px 0 3px; }
-    .prow-meta { font-size: 12.5px; color: var(--ink-3); }
+    .prow-title { font-weight: 600; font-size: 17px; line-height: 1.32; margin: 2px 0 3px; }
+    .prow-meta { font-size: 13px; color: var(--ink-3); }
     .prow-actions { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 7px; }
     .link-btn { font-size: 12.5px; font-weight: 600; color: var(--ink-2); text-decoration: none; }
     .link-btn:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
     .prow-drawer { margin: 10px 0 0 42px; display: grid; gap: 10px; }
     .psec { background: var(--raised); border-radius: 12px; padding: 10px 12px; }
-    .psec-head { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .psec-head { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; font-weight: 700; margin-bottom: 4px; }
     .psec-head span { font-family: var(--f-mono); font-weight: 500; font-size: 11px; color: var(--ink-3); }
-    .part-row { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; align-items: start; padding: 6px 0; border-top: 1px solid var(--rule); font-size: 13.5px; }
+    .part-row { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; align-items: start; padding: 6px 0; border-top: 1px solid var(--rule); font-size: 15px; }
     .part-row:first-of-type { border-top: 0; }
     .part-row a { text-decoration: none; font-weight: 500; }
     .part-row a:hover { text-decoration: underline; }
@@ -1679,10 +1680,10 @@
       const lines = wrapTitle(it.title);
       const top = caption ? -16 : -3;
       lines.forEach((ln, k) => {
-        el('text', { class: 'focus-title', x: tx, y: top - (lines.length - 1 - k) * 17, 'text-anchor': anchor }, fs).textContent = ln;
+        el('text', { class: 'focus-title', x: tx, y: top - (lines.length - 1 - k) * 20, 'text-anchor': anchor }, fs).textContent = ln;
       });
       const st = isDone(it) ? 'Done' : it.status === 'gap' ? 'Recommended' : '';
-      el('text', { class: `focus-meta${it.status === 'gap' && !isDone(it) ? ' is-gap' : ''}`, x: tx, y: top + 17, 'text-anchor': anchor }, fs).textContent = st ? `${FORMATS[it.type].label} · ${st}` : FORMATS[it.type].label;
+      el('text', { class: `focus-meta${it.status === 'gap' && !isDone(it) ? ' is-gap' : ''}`, x: tx, y: top + 19, 'text-anchor': anchor }, fs).textContent = st ? `${FORMATS[it.type].label} · ${st}` : FORMATS[it.type].label;
       if (caption) caption.forEach((c, k) => el('text', { class: 'focus-cap', x: tx, y: top + 37 + k * 15, 'text-anchor': anchor }, fs).textContent = c);
     }
     function highlightSpoke(k) {
@@ -1928,7 +1929,7 @@
                 <div class="fold-body">${arts.map((a, ai) => {
                   const saved = Boolean(findEntry('article', a.url)), read = Boolean(progress.readUrls[a.url]);
                   return `<div class="read-row">
-                    <div><span class="read-tags"><span class="fmt-tag" data-fmt="${esc((a.format || 'Article').toLowerCase())}">${esc(a.format || 'Article')}</span>${read ? '<span class="read-state">Read</span>' : ''}</span><a class="read-link" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${esc(a.title)} ↗</a></div>
+                    <div><span class="read-tags"><span class="fmt-tag" data-fmt="${esc((a.format || 'Article').toLowerCase())}">${esc(a.format || 'Article')}</span>${read ? '<span class="read-state">Read</span>' : ''}</span><a class="read-link" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${esc(a.title)}&nbsp;↗</a></div>
                     <button class="add ${read ? 'read-done' : ''}" type="button" data-save-art="${k}:${ai}" aria-pressed="${saved}" aria-label="${saved ? 'Remove article from my plan' : 'Save article to my plan'}: ${esc(a.title)}">${saved || read ? ICON.check : ICON.plus}</button>
                   </div>`;
                 }).join('')}</div>
@@ -2222,7 +2223,7 @@
       if (e.type === 'article') {
         return `<div class="prow"><div class="prow-main">
           <button class="check ${on ? 'on' : ''}" type="button" data-check="${idx}" aria-pressed="${on}" aria-label="Mark done: ${esc(e.title)}">${ICON.check}</button>
-          <div><div class="prow-title"><a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">${esc(e.title)} ↗</a></div>
+          <div><div class="prow-title"><a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">${esc(e.title)}&nbsp;↗</a></div>
             <div class="prow-meta">${esc(e.format || 'Article')}${e.source ? ' · ' + esc(e.source.replace(/:\s*Study Guide$/i, '')) : ''}</div>
             <div class="prow-actions"><button class="link-btn" type="button" data-remove="${idx}">Remove</button></div></div>
         </div></div>`;
@@ -2237,7 +2238,7 @@
             return `<div class="psec"><div class="psec-head">${esc(sec.title)}<span>${n}/${arts.length}</span></div>
               ${arts.map(a => { const rd = Boolean(progress.readUrls[a.url]); return `<div class="part-row">
                 <button class="check sm ${rd ? 'on' : ''}" type="button" data-read="${esc(a.url)}" data-guide="${esc(it.slug)}" aria-pressed="${rd}" aria-label="Mark read: ${esc(a.title)}">${ICON.check}</button>
-                <a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${esc(a.title)} ↗</a></div>`; }).join('')}
+                <a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${esc(a.title)}&nbsp;↗</a></div>`; }).join('')}
             </div>`;
           }).join('')}</div>`;
         }
