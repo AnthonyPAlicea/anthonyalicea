@@ -685,9 +685,9 @@
       </button>
 
       <div class="dock" id="dock" data-overlay="bottom">
-        <button class="dock-target" id="shapeBtn" type="button" aria-label="Choose your goal role">
+        <button class="dock-target" id="shapeBtn" type="button" aria-label="Choose your goal">
           <span class="eyebrow">My goal</span>
-          <span class="dock-role"><span class="r" id="dockRole">Product designer</span><span class="chev">▸</span></span>
+          <span class="dock-role"><span class="r" id="dockRole">Pick a goal</span><span class="chev">▸</span></span>
         </button>
         <div class="dock-edit">
           <span class="eyebrow">Drag the points to set</span>
@@ -770,14 +770,14 @@
 
     // Role emphasis per domain id (0–1). Seniority turns emphasis into a 1–5 goal.
     const ROLES = [
-      { id: 'product-designer', name: 'Product designer', e: { 'foundations': .8, 'research-discovery': .7, 'interaction-ui': .8, 'visual-content': .6, 'accessibility-inclusive': .5, 'ai-product-design': .4, 'strategy-product': .5, 'leadership-ops': .3 } },
-      { id: 'researcher', name: 'UX researcher', e: { 'foundations': .7, 'research-discovery': 1, 'interaction-ui': .3, 'visual-content': .2, 'accessibility-inclusive': .4, 'ai-product-design': .35, 'strategy-product': .6, 'leadership-ops': .4 } },
-      { id: 'interaction', name: 'Interaction designer', e: { 'foundations': .7, 'research-discovery': .4, 'interaction-ui': 1, 'visual-content': .7, 'accessibility-inclusive': .7, 'ai-product-design': .3, 'strategy-product': .3, 'leadership-ops': .2 } },
-      { id: 'content', name: 'Content designer', e: { 'foundations': .6, 'research-discovery': .5, 'interaction-ui': .5, 'visual-content': 1, 'accessibility-inclusive': .6, 'ai-product-design': .3, 'strategy-product': .3, 'leadership-ops': .2 } },
-      { id: 'accessibility', name: 'Accessibility specialist', e: { 'foundations': .7, 'research-discovery': .5, 'interaction-ui': .7, 'visual-content': .5, 'accessibility-inclusive': 1, 'ai-product-design': .2, 'strategy-product': .3, 'leadership-ops': .3 } },
-      { id: 'ai', name: 'AI product designer', e: { 'foundations': .6, 'research-discovery': .6, 'interaction-ui': .7, 'visual-content': .4, 'accessibility-inclusive': .4, 'ai-product-design': 1, 'strategy-product': .6, 'leadership-ops': .3 } },
-      { id: 'strategist', name: 'Product strategist', e: { 'foundations': .5, 'research-discovery': .6, 'interaction-ui': .3, 'visual-content': .2, 'accessibility-inclusive': .3, 'ai-product-design': .5, 'strategy-product': 1, 'leadership-ops': .6 } },
-      { id: 'lead', name: 'Design lead', e: { 'foundations': .6, 'research-discovery': .5, 'interaction-ui': .5, 'visual-content': .4, 'accessibility-inclusive': .5, 'ai-product-design': .5, 'strategy-product': .8, 'leadership-ops': 1 } },
+      { id: 'product-designer', name: 'End-to-end', e: { 'foundations': .8, 'research-discovery': .7, 'interaction-ui': .8, 'visual-content': .6, 'accessibility-inclusive': .5, 'ai-product-design': .4, 'strategy-product': .5, 'leadership-ops': .3 } },
+      { id: 'researcher', name: 'UX research', e: { 'foundations': .7, 'research-discovery': 1, 'interaction-ui': .3, 'visual-content': .2, 'accessibility-inclusive': .4, 'ai-product-design': .35, 'strategy-product': .6, 'leadership-ops': .4 } },
+      { id: 'interaction', name: 'Interaction design', e: { 'foundations': .7, 'research-discovery': .4, 'interaction-ui': 1, 'visual-content': .7, 'accessibility-inclusive': .7, 'ai-product-design': .3, 'strategy-product': .3, 'leadership-ops': .2 } },
+      { id: 'content', name: 'Content design', e: { 'foundations': .6, 'research-discovery': .5, 'interaction-ui': .5, 'visual-content': 1, 'accessibility-inclusive': .6, 'ai-product-design': .3, 'strategy-product': .3, 'leadership-ops': .2 } },
+      { id: 'accessibility', name: 'Accessibility', e: { 'foundations': .7, 'research-discovery': .5, 'interaction-ui': .7, 'visual-content': .5, 'accessibility-inclusive': 1, 'ai-product-design': .2, 'strategy-product': .3, 'leadership-ops': .3 } },
+      { id: 'ai', name: 'AI product design', e: { 'foundations': .6, 'research-discovery': .6, 'interaction-ui': .7, 'visual-content': .4, 'accessibility-inclusive': .4, 'ai-product-design': 1, 'strategy-product': .6, 'leadership-ops': .3 } },
+      { id: 'strategist', name: 'Product strategy', e: { 'foundations': .5, 'research-discovery': .6, 'interaction-ui': .3, 'visual-content': .2, 'accessibility-inclusive': .3, 'ai-product-design': .5, 'strategy-product': 1, 'leadership-ops': .6 } },
+      { id: 'lead', name: 'Design leadership', e: { 'foundations': .6, 'research-discovery': .5, 'interaction-ui': .5, 'visual-content': .4, 'accessibility-inclusive': .5, 'ai-product-design': .5, 'strategy-product': .8, 'leadership-ops': 1 } },
       { id: 'ops', name: 'DesignOps & ResearchOps', e: { 'foundations': .4, 'research-discovery': .6, 'interaction-ui': .2, 'visual-content': .2, 'accessibility-inclusive': .3, 'ai-product-design': .4, 'strategy-product': .7, 'leadership-ops': 1 } }
     ];
     const roleById = new Map(ROLES.map(r => [r.id, r]));
@@ -1741,7 +1741,7 @@
       return out;
     }
     function roleLabel() {
-      if (!profile.roles.length) return profile.customGoal ? 'Custom goal' : 'Pick a role to set a goal';
+      if (!profile.roles.length) return profile.customGoal ? 'Custom goal' : 'Pick a goal';
       const names = profile.roles.map(id => roleById.get(id).name);
       const base = names.length === 2 ? `${names[0]} + ${names[1]}` : names[0];
       return profile.customGoal ? `Custom · from ${base}` : `${base} · ${SENIORITY[profile.seniority].label}`;
@@ -1988,14 +1988,14 @@
         </section>`;
       }
       const names = profile.roles.map(id => roleById.get(id).name);
-      const blend = profile.customGoal ? 'You\'ve fine-tuned the goal by hand. Picking a role resets it.'
+      const blend = profile.customGoal ? 'You\'ve fine-tuned the goal by hand. Picking a goal resets it.'
         : names.length === 2 ? `Blending <b>${esc(names[0])}</b> and <b>${esc(names[1])}</b>: each skill takes the higher of the two.`
-        : names.length === 1 ? `Shaped for: <b>${esc(names[0])}</b>. Add a second role to blend.`
-        : 'Nothing picked yet. Hover a role to see its shape.';
+        : names.length === 1 ? `Shaped for: <b>${esc(names[0])}</b>. Add a second to blend.`
+        : 'Nothing picked yet. Hover a goal to see its shape.';
       return `<section class="picker" id="picker" tabindex="-1" aria-labelledby="pickerTitle">
         <div class="picker-head"><p class="eyebrow">${goalSet ? 'Your direction' : 'Start here'}</p>${goalSet ? '<button class="link-btn" type="button" data-picker="close">Collapse</button>' : ''}</div>
         <h2 class="h-title sm" id="pickerTitle">What's your goal?</h2>
-        <p class="lede">Pick the role you're growing toward. Pick two to blend their shapes.</p>
+        <p class="lede">Pick what you want to grow in. Pick two to blend their shapes.</p>
         <div class="role-grid">
           ${ROLES.map(r => {
             const at = profile.roles.indexOf(r.id);
@@ -2268,7 +2268,7 @@
     ============================================================== */
     const coachEl = document.getElementById('coach');
     const COACH = [
-      { t: 'Pick a goal', p: 'Choose the role you\'re growing into under \u201cWhat\u2019s your goal?\u201d Pick two to blend them. Your goal appears on the map as a dashed orange shape.' },
+      { t: 'Pick a goal', p: 'Choose what you want to grow in under \u201cWhat\u2019s your goal?\u201d Pick two to blend them. Your goal appears on the map as a dashed orange shape.' },
       { t: 'Set your level', p: 'The teal shape shows your skills today. Drag any teal point in or out until it matches your current level.' },
       { t: 'Start with the bright stars', p: 'Every star is an NN/G study guide or course. The bright ones sit between your level and your goal, so they\'re recommended for you. Select a skill name to zoom in, or a star to see what it covers.' }
     ];
