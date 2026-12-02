@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E %3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%230B1224%22/%3E %3Cpath d=%22M7.5 23.0L11.5 14.0 M11.5 14.0L18.0 17.5 M18.0 17.5L24.5 8.0 M18.0 17.5L25.0 23.5%22 fill=%22none%22 stroke=%22%239FB2D6%22 stroke-opacity=%220.75%22 stroke-width=%221.7%22 stroke-linecap=%22round%22/%3E %3Ccircle cx=%2224.5%22 cy=%228.0%22 r=%225.2%22 fill=%22%23FFF4DA%22 fill-opacity=%220.18%22/%3E %3Ccircle cx=%227.5%22 cy=%2223.0%22 r=%222.1%22 fill=%22%23E3E9F5%22/%3E %3Ccircle cx=%2211.5%22 cy=%2214.0%22 r=%222.4%22 fill=%22%23E3E9F5%22/%3E %3Ccircle cx=%2218.0%22 cy=%2217.5%22 r=%222.1%22 fill=%22%23E3E9F5%22/%3E %3Ccircle cx=%2224.5%22 cy=%228.0%22 r=%223.0%22 fill=%22%23FFF4DA%22/%3E %3Ccircle cx=%2225.0%22 cy=%2223.5%22 r=%222.1%22 fill=%22%23E3E9F5%22/%3E %3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500..700;1,500..700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     /* ------------------------------------------------------------------
        Tokens — "night sky"
@@ -40,7 +40,7 @@
       color-scheme: dark;
     }
     :root {
-      --f-display: 'Bodoni Moda', 'Didot', Georgia, serif;
+      --f-display: 'Cormorant Garamond', Garamond, Georgia, serif;
       --f-sans: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
       --f-mono: 'Azeret Mono', ui-monospace, 'Cascadia Mono', monospace;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -74,7 +74,9 @@
     }
     .brand { display: inline-flex; align-items: center; gap: 11px; text-align: left; flex-shrink: 1; min-width: 0; }
     .brand svg { width: 34px; height: 34px; display: block; flex-shrink: 0; }
-    .brand-name { font-family: var(--f-display); font-weight: 600; font-size: 19px; letter-spacing: -0.01em; line-height: 1.05; display: block; }
+    /* Cormorant defaults to old-style figures; use lining figures wherever the display face appears. */
+    .brand-name, .coach h2, .statement, .h-title, .lvl-val, .stepper-ctrl output, .path-card h3 { font-variant-numeric: lining-nums; }
+    .brand-name { font-family: var(--f-display); font-weight: 700; font-size: 21px; letter-spacing: -0.01em; line-height: 1.05; display: block; }
     .brand-sub { font-family: var(--f-mono); font-size: 10.5px; color: var(--ink-3); letter-spacing: 0.02em; display: block; }
 
     .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; margin-left: auto; }
@@ -294,7 +296,7 @@
     }
     .coach[hidden] { display: none; }
     .coach-step { font-family: var(--f-mono); font-size: 10.5px; color: var(--ink-3); letter-spacing: 0.08em; text-transform: uppercase; display: flex; justify-content: space-between; }
-    .coach h2 { font-family: var(--f-display); font-weight: 600; font-size: 21px; line-height: 1.15; margin: 8px 0 6px; letter-spacing: -0.01em; }
+    .coach h2 { font-family: var(--f-display); font-weight: 700; font-size: 24px; line-height: 1.15; margin: 8px 0 6px; letter-spacing: -0.01em; }
     .coach p { margin: 0 0 14px; color: var(--ink-2); font-size: 14px; }
     .coach-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .coach-dots { display: flex; gap: 5px; }
@@ -317,11 +319,11 @@
       margin: -4px 0 14px -6px; padding: 4px 8px; border-radius: 999px;
     }
     .back:hover { color: var(--ink); background: var(--raised); }
-    .statement { font-family: var(--f-display); font-weight: 500; font-size: 25px; line-height: 1.2; letter-spacing: -0.01em; margin: 6px 0 10px; }
-    .statement .num { font-style: normal; font-weight: 600; font-size: 58px; line-height: 0.9; display: block; margin-bottom: 4px; letter-spacing: -0.03em; }
+    .statement { font-family: var(--f-display); font-weight: 600; font-size: 28px; line-height: 1.2; letter-spacing: -0.01em; margin: 6px 0 10px; }
+    .statement .num { font-style: normal; font-weight: 700; font-size: 58px; line-height: 0.9; display: block; margin-bottom: 4px; letter-spacing: -0.03em; }
     .lede { color: var(--ink-2); margin: 0 0 4px; font-size: 14.5px; }
-    .h-title { font-family: var(--f-display); font-weight: 600; font-size: 30px; line-height: 1.1; letter-spacing: -0.015em; margin: 6px 0 10px; }
-    .h-title.sm { font-size: 25px; }
+    .h-title { font-family: var(--f-display); font-weight: 700; font-size: 34px; line-height: 1.1; letter-spacing: -0.015em; margin: 6px 0 10px; }
+    .h-title.sm { font-size: 28px; }
     .block { margin-top: 26px; }
     .block-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); margin-bottom: 4px; }
     .block-title { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); margin: 0; }
@@ -418,7 +420,7 @@
     .lvl-grid { display: grid; gap: 8px; margin-top: 16px; }
     .lvl { padding: 12px 12px 10px; border-radius: 12px; background: var(--raised); }
     .lvl-head { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
-    .lvl-val { margin-left: auto; font-family: var(--f-display); font-size: 18px; font-weight: 600; color: var(--ink); }
+    .lvl-val { margin-left: auto; font-family: var(--f-display); font-size: 21px; font-weight: 700; color: var(--ink); }
     .lvl-track { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; margin-top: 10px; }
     .lvl-track button {
       display: flex; flex-direction: column; gap: 6px; text-align: center; padding: 2px 0 3px; border-radius: 6px;
@@ -440,7 +442,7 @@
     .stepper-ctrl button { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--rule-2); font-size: 15px; line-height: 1; color: var(--ink-2); }
     .stepper-ctrl button:hover:not(:disabled) { color: var(--ink); border-color: var(--ink-2); }
     .stepper-ctrl button:disabled { opacity: 0.35; cursor: default; }
-    .stepper-ctrl output { font-family: var(--f-display); font-style: normal; font-weight: 600; font-size: 22px; width: 26px; text-align: center; }
+    .stepper-ctrl output { font-family: var(--f-display); font-style: normal; font-weight: 700; font-size: 25px; width: 26px; text-align: center; }
 
     .fmt-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-family: var(--f-mono); font-size: 11px; color: var(--ink-3); letter-spacing: 0.04em; text-transform: uppercase; }
     .fmt-line svg { width: 12px; height: 12px; }
@@ -479,7 +481,7 @@
     .read-row .add.read-done { border-color: var(--now); color: var(--now); }
 
     .path-card { margin-top: 26px; padding: 16px; border-radius: 14px; border: 1px dashed var(--rule-2); }
-    .path-card h3 { font-family: var(--f-display); font-weight: 600; font-size: 19px; margin: 4px 0 4px; line-height: 1.2; }
+    .path-card h3 { font-family: var(--f-display); font-weight: 700; font-size: 22px; margin: 4px 0 4px; line-height: 1.2; }
     .path-card p { margin: 0; color: var(--ink-2); font-size: 13.5px; }
     .stage-line { display: flex; gap: 10px; font-size: 13px; padding: 7px 0; color: var(--ink-2); border-top: 1px solid var(--rule); }
     .stage-line:first-of-type { margin-top: 10px; }
@@ -603,7 +605,7 @@
       .top-actions { gap: 6px; }
       .icon-btn { width: 34px; height: 34px; }
       .plan-btn { padding: 0 6px 0 12px; gap: 7px; }
-      .brand-name { font-size: 17px; }
+      .brand-name { font-size: 19px; }
       .rail-inner { padding: 20px 16px 48px; }
       .sheet-inner { padding: 20px 16px 48px; }
       .dock { left: 12px; right: 12px; bottom: 12px; width: auto; max-width: none; }
